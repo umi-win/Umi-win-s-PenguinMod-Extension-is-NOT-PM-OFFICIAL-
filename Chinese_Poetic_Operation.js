@@ -2,6 +2,10 @@
   'use strict';
 
   class ChinesePoeticOperation {
+    constructor() {
+      this._prevShanByScope = new Map();
+    }
+
     getInfo() {
       return {
         id: "chinesepoeticextension",
@@ -94,9 +98,13 @@
             blockType: Scratch.BlockType.BOOLEAN,
             text: '[Shan] 不加增?',
             arguments: {
-              Shan: { type: Scratch.ArgumentType.STRING, defaultValue: '' }
+              Shan: {
+                type: Scratch.ArgumentType.STRING,
+                acceptReporters: true,
+                defaultValue: ''
+              }
             }
-          },
+          }
         ],
         menus: {
           skyMenu: {
@@ -168,6 +176,16 @@
       const dg = c1[1] - c2[1];
       const db = c1[2] - c2[2];
       return Math.sqrt(dr * dr + dg * dg + db * db);
+    }
+
+    _normalizeShanValue(val) {
+      if (typeof val === 'boolean') return val;
+      if (typeof val === 'number') return val !== 0;
+      const s = String(val ?? '').trim().toLowerCase();
+      if (s === '' || s === '0' || s === 'false' || s === 'undefined' || s === 'null') {
+        return false;
+      }
+      return true;
     }
 
     Block_1(args) {
@@ -336,64 +354,50 @@
       return `飞流直下${S3_1Raw ?? ''}尺，疑是银河落${J9_1Raw ?? ''}天`;
     }
 
-Block_8(args) {
-  const c1 = this._parseColorToRGB(args?.Color1);
-  const c2 = this._parseColorToRGB(args?.Color2);
-  if (!c1 || !c2) return false;
+    Block_8(args) {
+      const c1 = this._parseColorToRGB(args?.Color1);
+      const c2 = this._parseColorToRGB(args?.Color2);
+      if (!c1 || !c2) return false;
 
-  const mode = String(args?.B8M1 ?? '').trim();
-  const [r1, g1, b1] = c1;
-  const [r2, g2, b2] = c2;
+      const mode = String(args?.B8M1 ?? '').trim();
+      const [r1, g1, b1] = c1;
+      const [r2, g2, b2] = c2;
 
-  const lum1 = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
-  const lum2 = 0.299 * r2 + 0.587 * g2 + 0.114 * b2;
+      const lum1 = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
+      const lum2 = 0.299 * r2 + 0.587 * g2 + 0.114 * b2;
 
-  switch (mode) {
-    case '1': // 白：Color1 亮度低于 Color2
-      return lum1 < lum2;
-    case '2': // 深：Color1 更深（亮度更高算“逊”于更深，按需调转）
-      return lum1 > lum2;
-    case '3': // 红
-      return r1 < r2;
-    case '4': // 绿
-      return g1 < g2;
-    case '5': // 蓝
-      return b1 < b2;
-    default:
-      return this._colorDistanceRGB(c1, c2) > 0;
-  }
-}
+      switch (mode) {
+        case '1': // 白：Color1 亮度低于 Color2
+          return lum1 < lum2;
+        case '2': // 深：Color1 更深（亮度更高算“逊”于更深，按需调转）
+          return lum1 > lum2;
+        case '3': // 红
+          return r1 < r2;
+        case '4': // 绿
+          return g1 < g2;
+        case '5': // 蓝
+          return b1 < b2;
+        default:
+          return this._colorDistanceRGB(c1, c2) > 0;
+      }
+    }
 
-constructor() {
-  this._prevShanByScope = new Map();
-}
+    Block_9(args, util) {
+      const targetId = util?.target?.id ?? '__global__';
+      const threadId = util?.thread?.id ?? '__default__';
+      const scopeKey = `${targetId}:${threadId}`;
 
-_normalizeShanValue(val) {
-  if (typeof val === 'boolean') return val;
-  if (typeof val === 'number') return val !== 0;
-  const s = String(val ?? '').trim().toLowerCase();
-  if (s === '' || s === '0' || s === 'false' || s === 'undefined' || s === 'null') {
-    return false;
-  }
-  return true;
-}
+      const current = this._normalizeShanValue(args?.Shan);
 
-Block_9(args, util) {
-  const targetId = util?.target?.id ?? '__global__';
-  const threadId = util?.thread?.id ?? '__default__';
-  const scopeKey = `${targetId}:${threadId}`;
+      if (!this._prevShanByScope.has(scopeKey)) {
+        this._prevShanByScope.set(scopeKey, current);
+        return false;
+      }
 
-  const current = this._normalizeShanValue(args?.Shan);
-
-  if (!this._prevShanByScope.has(scopeKey)) {
-    this._prevShanByScope.set(scopeKey, current);
-    return false;
-  }
-
-  const prev = this._prevShanByScope.get(scopeKey);
-  this._prevShanByScope.set(scopeKey, current);
-  return current !== prev;
-}
+      const prev = this._prevShanByScope.get(scopeKey);
+      this._prevShanByScope.set(scopeKey, current);
+      return current !== prev;
+    }
   }
 
   Scratch.extensions.register(new ChinesePoeticOperation());
