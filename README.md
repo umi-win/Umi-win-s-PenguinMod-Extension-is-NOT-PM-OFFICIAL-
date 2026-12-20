@@ -17,11 +17,11 @@ You can load this extension directly in **PenguinMod** or **TurboWarp** via the 
 
 * **GitHub Pages:**
   ```
-  [https://github.com/umi-win/Umi-win-s-PenguinMod-Extension-is-NOT-PM-OFFICIAL-/blob/main/Chinese_Poetic_Operation.js]
+  https://github.com/umi-win/Umi-win-s-PenguinMod-Extension-is-NOT-PM-OFFICIAL-/blob/main/Chinese_Poetic_Operation.js
   ```
 * **Extension link:**
   ```
-  [https://umi-win.github.io/Umi-win-s-PenguinMod-Extension-is-NOT-PM-OFFICIAL-/Chinese_Poetic_Operation.js]
+  https://umi-win.github.io/Umi-win-s-PenguinMod-Extension-is-NOT-PM-OFFICIAL-/Chinese_Poetic_Operation.js
   ```
 
 ---
