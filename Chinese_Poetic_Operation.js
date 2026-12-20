@@ -94,7 +94,7 @@
             blockType: Scratch.BlockType.BOOLEAN,
             text: '[Shan] 不加增?',
             arguments: {
-              Shan: { type: Scratch.ArgumentType.STRING}
+              Shan: { type: Scratch.ArgumentType.STRING }
             }
           },
         ],
