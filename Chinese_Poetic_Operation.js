@@ -37,7 +37,7 @@
           {
             opcode: 'Block_3',
             blockType: Scratch.BlockType.REPORTER,
-            text: '子子孙孙无穷尽也'
+            text: '子子孙孙无穷匮也'
           },
           {
             opcode: 'Block_4',
@@ -88,7 +88,15 @@
               Color2: { type: Scratch.ArgumentType.COLOR, defaultValue: '#ff0000' },
               B8M1: { type: Scratch.ArgumentType.STRING, menu: 'colors1stMenu', defaultValue: '1' }
             }
-          }
+          },
+          {
+            opcode: 'Block_9',
+            blockType: Scratch.BlockType.BOOLEAN,
+            text: '[Shan] 不加增?',
+            arguments: {
+              Shan: { type: Scratch.ArgumentType.STRING}
+            }
+          },
         ],
         menus: {
           skyMenu: {
@@ -354,6 +362,37 @@ Block_8(args) {
     default:
       return this._colorDistanceRGB(c1, c2) > 0;
   }
+}
+
+constructor() {
+  this._prevShanByScope = new Map();
+}
+
+_normalizeShanValue(val) {
+  if (typeof val === 'boolean') return val;
+  if (typeof val === 'number') return val !== 0;
+  const s = String(val ?? '').trim().toLowerCase();
+  if (s === '' || s === '0' || s === 'false' || s === 'undefined' || s === 'null') {
+    return false;
+  }
+  return true;
+}
+
+Block_9(args, util) {
+  const targetId = util?.target?.id ?? '__global__';
+  const threadId = util?.thread?.id ?? '__default__';
+  const scopeKey = `${targetId}:${threadId}`;
+
+  const current = this._normalizeShanValue(args?.Shan);
+
+  if (!this._prevShanByScope.has(scopeKey)) {
+    this._prevShanByScope.set(scopeKey, current);
+    return false;
+  }
+
+  const prev = this._prevShanByScope.get(scopeKey);
+  this._prevShanByScope.set(scopeKey, current);
+  return current !== prev;
 }
   }
 
