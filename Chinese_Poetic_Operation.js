@@ -8,7 +8,7 @@
 
     getInfo() {
       return {
-        id: "chinesepoeticextension_v2",
+        id: "chinesepoeticextensionv2",
         name: "Chinese Poetic Extension",
         color1: "#FF4C00",
         color2: "#C32136",
