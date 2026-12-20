@@ -8,13 +8,11 @@
 
     getInfo() {
       return {
-        id: "chinesepoeticextension",
+        id: "chinesepoeticextension_v2",
         name: "Chinese Poetic Extension",
         color1: "#FF4C00",
         color2: "#C32136",
         color3: "#C32136",
-        menuIconURI: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%20150%22%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2275%22%20r%3D%2271.5%22%20fill%3D%22%23F64700%22%20stroke%3D%22%23240400%22%20stroke-width%3D%227%22%2F%3E%3Crect%20x%3D%2233.5%22%20y%3D%2233.5%22%20width%3D%2283%22%20height%3D%2283%22%20rx%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%227%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%3E%3Cline%20x1%3D%2252%22%20y1%3D%2250%22%20x2%3D%2252%22%20y2%3D%2271%22%2F%3E%3Cline%20x1%3D%2275%22%20y1%3D%2249%22%20x2%3D%2275%22%20y2%3D%2272%22%2F%3E%3Cline%20x1%3D%2263.5%22%20y1%3D%2260.5%22%20x2%3D%2286.5%22%20y2%3D%2260.5%22%2F%3E%3Cline%20x1%3D%2298%22%20y1%3D%2250%22%20x2%3D%2298%22%20y2%3D%2271%22%2F%3E%3Cpath%20d%3D%22M%2048%2086%20Q%2075%2075%20102%2086%22%2F%3E%3Cpath%20d%3D%22M%2048%20100%20Q%2061.5%2092%2075%20100%20T%20102%20100%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
-        blockIconURI: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%227%22%2F%3E%3Cg%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%3E%3Cline%20x1%3D%2228%22%20y1%3D%2226%22%20x2%3D%2228%22%20y2%3D%2246%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2225%22%20x2%3D%2250%22%20y2%3D%2247%22%2F%3E%3Cline%20x1%3D%2239%22%20y1%3D%2236%22%20x2%3D%2261%22%20y2%3D%2236%22%2F%3E%3Cline%20x1%3D%2272%22%20y1%3D%2226%22%20x2%3D%2272%22%20y2%3D%2246%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M%2024%2062%20Q%2050%2048%2076%2062%22%2F%3E%3Cpath%20d%3D%22M%2024%2076%20Q%2037%2069%2050%2076%20T%2076%2076%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
         blocks: [
           {
             opcode: 'Block_1',
@@ -100,7 +98,6 @@
             arguments: {
               Shan: {
                 type: Scratch.ArgumentType.STRING,
-                acceptReporters: true,
                 defaultValue: ''
               }
             }
@@ -192,14 +189,12 @@
       const hhl1Raw = args?.HHL1;
       const mhr1Raw = args?.MHR1;
       const gl1Raw = args?.GL1;
-
       if (this._isNum(hhl1Raw) && this._isNum(mhr1Raw) && this._isNum(gl1Raw)) {
         const hhl1 = Number(hhl1Raw);
         const mhr1 = Number(mhr1Raw);
         const gl1 = Number(gl1Raw);
         return (gl1 ** 2) - ((mhr1 * (689 / 740)) * (hhl1 ** 2));
       }
-
       if (String(mhr1Raw) === '孟浩然' && !this._isNum(hhl1Raw) && !this._isNum(gl1Raw)) {
         return '吾爱孟夫子';
       }
@@ -212,17 +207,14 @@
       const liu = args?.LIU1;
       const y1 = args?.Y1_2;
       const sky = String(args?.SKY ?? '').trim();
-
       const skyLabelMap = { '1': '上青天', '2': '上西天', '3': '下地狱' };
       const skyText = skyLabelMap[sky] || sky;
-
       if (this._isNum(lt2) && this._isNum(hl) && this._isNum(liu) && this._isNum(y1)) {
         const nLt2 = Number(lt2);
         const nHl = Number(hl);
         const nLiu = Number(liu);
         const nY1 = Number(y1);
         const safeLog10 = (x) => Math.log10(Math.abs(x) + 1);
-
         if (sky === '1' || sky === '上青天') {
           const compressed = safeLog10(nLt2) + Math.pow(nLiu, Math.min(nY1, 5)) * safeLog10(nHl);
           return Math.abs(Number(compressed.toFixed(4)));
@@ -236,7 +228,6 @@
           return Number((-1 * val).toFixed(4));
         }
       }
-
       return `${lt2 ?? ''}只${hl ?? ''}鸣翠${liu ?? ''}，${y1 ?? ''}行白鹭${skyText}`;
     }
 
@@ -250,36 +241,25 @@
       const s4w5Raw = args?.S4W5;
       const sixsevenRaw = args?.SIXSEVEN;
       const b8j9s10Raw = args?.B8J9S10;
-
       const allNum =
-        this._isNum(y1Raw) &&
-        this._isNum(e2s3Raw) &&
-        this._isNum(s4w5Raw) &&
-        this._isNum(sixsevenRaw) &&
-        this._isNum(b8j9s10Raw);
-
+        this._isNum(y1Raw) && this._isNum(e2s3Raw) && this._isNum(s4w5Raw) &&
+        this._isNum(sixsevenRaw) && this._isNum(b8j9s10Raw);
       if (allNum) {
         const y1 = Number(y1Raw);
         const e2s3 = Number(e2s3Raw);
         const s4w5Len = String(s4w5Raw).trim().length;
         const sixsevenLen = String(sixsevenRaw).trim().length;
         const b8Len = String(b8j9s10Raw).trim().length;
-
         const s4_0 = this._digitAt(s4w5Raw, 0);
         const s4_1 = this._digitAt(s4w5Raw, 1, 1);
         const six_0 = this._digitAt(sixsevenRaw, 0, 1);
         const six_1 = this._digitAt(sixsevenRaw, 1, 1);
         const b8_0 = this._digitAt(b8j9s10Raw, 0);
         const b8_1 = this._digitAt(b8j9s10Raw, 1);
-
         const denom = (six_0 * six_1 * sixsevenLen) || 1;
-        const result =
-          (y1 * e2s3 + s4_0 * s4_1 * s4w5Len) / denom +
-          (b8_0 ** (b8_1 - b8Len));
-
+        const result = (y1 * e2s3 + s4_0 * s4_1 * s4w5Len) / denom + (b8_0 ** (b8_1 - b8Len));
         return Number.isFinite(result) ? result : 0;
       }
-
       return `${y1Raw ?? ''}去${e2s3Raw ?? ''}里, 烟村${s4w5Raw ?? ''}家. 亭台${sixsevenRaw ?? ''}座, ${b8j9s10Raw ?? ''}枝花.`;
     }
 
@@ -287,70 +267,41 @@
       const J9_1Raw = args?.J9_1;
       const J9_2Raw = args?.J9_2;
       const ShD_1Raw = args?.ShD_1;
-
-      const allIsNumInB5 =
-        this._isNum(J9_1Raw) &&
-        this._isNum(J9_2Raw) &&
-        this._isNum(ShD_1Raw);
-
-      if (allIsNumInB5) {
+      if (this._isNum(J9_1Raw) && this._isNum(J9_2Raw) && this._isNum(ShD_1Raw)) {
         const j9_1 = Number(J9_1Raw);
         const j9_2 = Number(J9_2Raw);
         const shd_1 = Number(ShD_1Raw);
-
         const logShd = Math.log(shd_1);
-        if (shd_1 <= 0 || logShd === 0) {
-          return 0;
-        }
-
+        if (shd_1 <= 0 || logShd === 0) return 0;
         const result = Math.sqrt(j9_1 ** j9_2) / logShd;
         return Number.isFinite(result) ? result : 0;
       }
-
       return `${J9_1Raw ?? ''}月${J9_2Raw ?? ''}日忆${ShD_1Raw ?? ''}兄弟`;
     }
 
     Block_6(args) {
       const THOUSANDRaw = args?.THOUSAND;
       const Y1_1Raw = args?.Y1_1;
-
-      const allIsNumInB6 =
-        this._isNum(THOUSANDRaw) && this._isNum(Y1_1Raw);
-
-      if (allIsNumInB6) {
+      if (this._isNum(THOUSANDRaw) && this._isNum(Y1_1Raw)) {
         const thousand = Number(THOUSANDRaw);
         const y1_1 = Number(Y1_1Raw);
-
-        if (y1_1 === 0 || thousand / y1_1 <= 0) {
-          return 0;
-        }
-
+        if (y1_1 === 0 || thousand / y1_1 <= 0) return 0;
         const result = Math.log(thousand / y1_1) + (200 ** 0.5);
         return Number.isFinite(result) ? result : 0;
       }
-
       return `朝辞白帝彩云间, ${THOUSANDRaw ?? ''}里江陵${Y1_1Raw ?? ''}日还. `;
     }
 
     Block_7(args) {
       const S3_1Raw = args?.S3_1;
       const J9_1Raw = args?.J9_1;
-
-      const allIsNumInB7 =
-        this._isNum(S3_1Raw) && this._isNum(J9_1Raw);
-
-      if (allIsNumInB7) {
+      if (this._isNum(S3_1Raw) && this._isNum(J9_1Raw)) {
         const s3_1 = Number(S3_1Raw);
         const j9_1 = Number(J9_1Raw);
-
-        if (j9_1 === 0) {
-          return 0;
-        }
-
+        if (j9_1 === 0) return 0;
         const result = (s3_1 / (j9_1 ** 2)) * Math.sqrt(9.8);
         return Number.isFinite(result) ? result : 0;
       }
-
       return `飞流直下${S3_1Raw ?? ''}尺，疑是银河落${J9_1Raw ?? ''}天`;
     }
 
@@ -358,27 +309,18 @@
       const c1 = this._parseColorToRGB(args?.Color1);
       const c2 = this._parseColorToRGB(args?.Color2);
       if (!c1 || !c2) return false;
-
       const mode = String(args?.B8M1 ?? '').trim();
       const [r1, g1, b1] = c1;
       const [r2, g2, b2] = c2;
-
       const lum1 = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
       const lum2 = 0.299 * r2 + 0.587 * g2 + 0.114 * b2;
-
       switch (mode) {
-        case '1': // 白：Color1 亮度低于 Color2
-          return lum1 < lum2;
-        case '2': // 深：Color1 更深（亮度更高算“逊”于更深，按需调转）
-          return lum1 > lum2;
-        case '3': // 红
-          return r1 < r2;
-        case '4': // 绿
-          return g1 < g2;
-        case '5': // 蓝
-          return b1 < b2;
-        default:
-          return this._colorDistanceRGB(c1, c2) > 0;
+        case '1': return lum1 < lum2;
+        case '2': return lum1 > lum2;
+        case '3': return r1 < r2;
+        case '4': return g1 < g2;
+        case '5': return b1 < b2;
+        default: return this._colorDistanceRGB(c1, c2) > 0;
       }
     }
 
@@ -386,14 +328,11 @@
       const targetId = util?.target?.id ?? '__global__';
       const threadId = util?.thread?.id ?? '__default__';
       const scopeKey = `${targetId}:${threadId}`;
-
       const current = this._normalizeShanValue(args?.Shan);
-
       if (!this._prevShanByScope.has(scopeKey)) {
         this._prevShanByScope.set(scopeKey, current);
         return false;
       }
-
       const prev = this._prevShanByScope.get(scopeKey);
       this._prevShanByScope.set(scopeKey, current);
       return current !== prev;
