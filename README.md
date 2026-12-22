@@ -27,7 +27,7 @@ You can load this extension directly in **PenguinMod** or **TurboWarp** via the 
 ### 2. LaTeX KaTeX Extension (LaTeX_KaTeX_Extension.js)
 
 A KaTeX-powered LaTeX math rendering extension for PenguinMod and TurboWarp that converts LaTeX expressions into high-quality visual formulas.
-> * Supports rendering standard mathematical notation with customizable size and color, works completely offline with bundled KaTeX styles and fonts, and exports rendered formulas as image Data URIs for costumes or sprites.
+> * Supports rendering standard mathematical notation with customizable size and color, and exports rendered formulas as image Data URIs for costumes or sprites.
 
 * **GitHub Pages:**
   ```
