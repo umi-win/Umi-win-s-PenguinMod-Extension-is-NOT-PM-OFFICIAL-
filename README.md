@@ -24,6 +24,20 @@ You can load this extension directly in **PenguinMod** or **TurboWarp** via the 
   https://umi-win.github.io/Umi-win-s-TurboWarp-Custom-Extension/Extensions/Chinese_Poetic_Operation.js
   ```
 
+### 2. LaTeX KaTeX Extension (LaTeX_KaTeX_Extension.js)
+
+A KaTeX-powered LaTeX math rendering extension for PenguinMod and TurboWarp that converts LaTeX expressions into high-quality visual formulas.
+> * Supports rendering standard mathematical notation with customizable size and color, works completely offline with bundled KaTeX styles and fonts, and exports rendered formulas as image Data URIs for costumes or sprites.
+
+* **GitHub Pages:**
+  ```
+  https://github.com/umi-win/Umi-win-s-TurboWarp-Custom-Extension/blob/main/Extensions/LaTeX_KaTeX_Extension.js
+  ```
+* **Extension link:**
+  ```
+  https://umi-win.github.io/Umi-win-s-TurboWarp-Custom-Extension/Extensions/LaTeX_KaTeX_Extension.js
+  ```   
+
 ---
 
 ## 🚀 How to Use
