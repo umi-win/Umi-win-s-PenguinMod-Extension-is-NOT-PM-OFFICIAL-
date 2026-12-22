@@ -21,7 +21,7 @@ You can load this extension directly in **PenguinMod** or **TurboWarp** via the 
   ```
 * **Extension link:**
   ```
-  https://umi-win.github.io/Umi-win-s-PenguinMod-Extension-is-NOT-PM-OFFICIAL-/Chinese_Poetic_Operation.js
+  https://umi-win.github.io/Umi-win-s-TurboWarp-Custom-Extension/Extensions/Chinese_Poetic_Operation.js
   ```
 
 ---
