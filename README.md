@@ -30,9 +30,6 @@ You can load this extension directly in **PenguinMod** or **TurboWarp** via the 
 
  A KaTeX-powered LaTeX math rendering extension for PenguinMod and TurboWarp that converts LaTeX expressions into high-quality visual formulas.
 > * Supports rendering standard mathematical notation with customizable size and color, and exports rendered formulas as image Data URIs for costumes or sprites.
-----
- > ⚠️ Development & Usage Disclaimer
-Portions of this extension's (KaTeX) code were generated with AI assistance. Currently, functional testing has only been conducted for the rendering and exporting of common mathematical formulas; stability and complete security cannot be guaranteed across all inputs, browsers, or offline environments. Please do not use it to process untrusted external inputs. If you encounter any rendering anomalies or compatibility issues, feedback and bug reports are welcome.
  ---
 * **GitHub Pages:**
   ```
